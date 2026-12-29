@@ -30,8 +30,8 @@ label.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{widt
 .row{display:flex;flex-wrap:wrap;gap:10px}
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}td.n,th.n{text-align:right;font-weight:700;white-space:nowrap}
 .big{font-size:44px;font-weight:700;line-height:1}summary{min-height:44px;font-weight:700;cursor:pointer;padding:10px 0}
-@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}#res{order:-1;min-height:210px;padding:18px}.cam{aspect-ratio:4/3}}
-#gate{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--k);color:#fff;display:grid;grid-template-rows:minmax(150px,38%) 1fr}#gate>div{background:var(--y);color:var(--k);display:flex;align-items:flex-end;padding:28px max(24px,calc(50vw - 200px))}#gate h2{font-size:clamp(34px,9vw,52px);line-height:1.08;margin:0}#gate form{border:0;width:min(100%,448px);margin:0 auto;padding:28px 24px}#gate label{font-weight:700;font-size:15px;margin-bottom:18px}#gate input{display:block;margin-top:6px;background:#fff;color:var(--k);border:0;width:100%;min-height:52px;padding:8px 14px;font-size:17px}#dt0{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin-bottom:14px}#dt0 label{margin:0;font-weight:700;font-size:18px}#ds{font:inherit;font-weight:700;font-size:20px;min-height:56px;width:100%;padding:8px 12px;border:3px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0}#dn{grid-column:1/-1;margin:4px 0 0;font-weight:700;color:light-dark(#a85700,#ffb45c)}#me2{margin-bottom:12px}#pw{position:relative;margin:-12px 0 18px}#gate #pw input{margin:0;padding-right:64px}#ey{position:absolute;right:0;top:0;width:58px;height:52px;min-height:0;padding:0;border:0;background:transparent;color:var(--k);display:grid;place-items:center}#ey[aria-pressed=true] #sl{display:none}#gm{min-height:26px}#me2{display:flex;gap:12px;align-items:center;font-weight:700}#me2 button{background:transparent}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr);gap:10px}#res{min-height:210px;padding:18px;justify-content:flex-start}.cam{aspect-ratio:3/2;margin-bottom:8px}.cam i{inset:5% auto;left:50%;aspect-ratio:1;transform:translateX(-50%)}body.on .top details{display:none}body.on button.main{min-height:44px;font-size:16px}.top{scroll-margin-top:6px}}
+#gate{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--k);color:#fff;display:grid;grid-template-rows:minmax(150px,38%) 1fr}#gate>div{background:var(--y);color:var(--k);display:flex;align-items:flex-end;padding:28px max(24px,calc(50vw - 200px))}#gate h2{font-size:clamp(34px,9vw,52px);line-height:1.08;margin:0}#gate form{border:0;width:min(100%,448px);margin:0 auto;padding:28px 24px}#gate label{font-weight:700;font-size:15px;margin-bottom:18px}#gate input{display:block;margin-top:6px;background:#fff;color:var(--k);border:0;width:100%;min-height:52px;padding:8px 14px;font-size:17px}#dt0{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin-bottom:14px}#dt0 label{margin:0;font-weight:700;font-size:18px}#ds{font:inherit;font-weight:700;font-size:20px;min-height:56px;width:100%;padding:8px 12px;border:3px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0}#dn{grid-column:1/-1;margin:4px 0 0;font-weight:700;color:light-dark(#a85700,#ffb45c)}#me2{margin-bottom:12px}#gl{margin:12px 0 4px}#gl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;border-top:2px solid currentColor;padding:12px 0}#gl b{font-size:clamp(22px,3vw,34px);line-height:1.2;overflow-wrap:anywhere}#gl span{grid-column:1;font-size:clamp(18px,2.2vw,24px);font-weight:700;line-height:1.3;overflow-wrap:anywhere}#gl strong{grid-column:2;grid-row:1/3;font-size:clamp(52px,8vw,84px);line-height:1}#gl strong small{font-size:.36em;margin-left:4px}#pw{position:relative;margin:-12px 0 18px}#gate #pw input{margin:0;padding-right:64px}#ey{position:absolute;right:0;top:0;width:58px;height:52px;min-height:0;padding:0;border:0;background:transparent;color:var(--k);display:grid;place-items:center}#ey[aria-pressed=true] #sl{display:none}#gm{min-height:26px}#me2{display:flex;gap:12px;align-items:center;font-weight:700}#me2 button{background:transparent}
 </style></head><body>
 <div id="gate"><div><h2>企画チケット<br>読み取り</h2></div><form id="gf"><label>ID<input type="text" id="gi" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label for="gp">パスワード</label><div id="pw"><input type="password" id="gp" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><button type="button" id="ey" aria-label="パスワードを表示" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/><path id="sl" d="M4 20 20 4"/></svg></button></div><button class="main" type="submit">ログイン</button><p id="gm" role="alert"></p></form></div>
 <header><h1>企画チケット読み取り</h1><div class="seg" role="group" aria-label="モード"><button id="mP" type="button">練習</button><button id="mL" type="button">本番</button></div></header>
@@ -46,7 +46,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 6px
    <label>バーコードリーダー(ここを選んでから読む)<input type="text" id="tx" autocomplete="off" inputmode="none"></label>
   </details>
  </div>
- <div id="res" role="status" aria-live="assertive"><p id="st">読み取り待ち</p><dl><dt>イベント</dt><dd id="nm">-</dd><dd id="dt"></dd><dt>券種</dt><dd id="tp">-</dd></dl><p id="sub">読み取ると、ここに大きく表示します</p></div>
+ <div id="res" role="status" aria-live="assertive"><p id="st">読み取り待ち</p><div id="gl" hidden></div><dl id="dl"><dt>イベント</dt><dd id="nm">-</dd><dd id="dt"></dd><dt>券種</dt><dd id="tp">-</dd></dl><p id="sub">読み取ると、ここに大きく表示します</p></div>
 </div>
 <form id="reg" hidden><h2 id="rh">名前を登録</h2>
  <div id="re"><h3>イベント</h3><label>イベント名<input type="text" id="kn" maxlength="60" placeholder="例 ファンクラブ付きチケット"></label><label>試合日<input type="date" id="ed"></label><label>対戦相手(なくても可)<input type="text" id="en" maxlength="30" placeholder="例 富山戦"></label><label class="ck"><input type="checkbox" id="kt" checked>企画チケットとして受け付ける</label></div>
@@ -92,15 +92,20 @@ const ID=/^[A-Za-z0-9_-]{6,64}$/,ev=new Map(),ty=new Map(),sc=new Map();
 let db=null,ready=false,live=false,cur=null,edit=null,last='',seen=0,busy=false,stream=null,ac=null,subDay='',unsub=null;
 const en=E=>E?(E.title||'名前未登録')+(E.ver?' '+E.ver:''):'未登録',dl=E=>E?.date?Number(E.date.slice(5,7))+'月'+Number(E.date.slice(8))+'日'+(E.name?' '+E.name:''):'';
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
-function show(c,s,n,t,x,d){$('res').className=c;$('st').textContent=s;$('nm').textContent=n||'-';$('dt').textContent=d||'';$('dt').hidden=!d;$('tp').textContent=t||'-';$('sub').textContent=x||''}
+function show(c,s,n,t,x,d){$('gl').hidden=true;$('dl').hidden=false;$('res').className=c;$('st').textContent=s;$('nm').textContent=n||'-';$('dt').textContent=d||'';$('dt').hidden=!d;$('tp').textContent=t||'-';$('sub').textContent=x||''}
 function beep(k){if(!ac)return;const seq={ok:[880],ng:[200,200],warn:[440]}[k]||[];seq.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+i*.16;o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start(a);o.stop(a+.12)})}
-function mode(l){live=l;$('mP').setAttribute('aria-pressed',!l);$('mL').setAttribute('aria-pressed',l);last='';show('',l?'本番 読み取り待ち':'練習 読み取り待ち','','',l?'期限と二重読み取りを確認し、枚数を記録します':'期限切れのQRコードも読めます。枚数は記録しません')}
+function mode(l){live=l;G=null;$('mP').setAttribute('aria-pressed',!l);$('mL').setAttribute('aria-pressed',l);last='';show('',l?'本番 読み取り待ち':'練習 読み取り待ち','','',l?'期限と二重読み取りを確認し、枚数を記録します':'期限切れのQRコードも読めます。枚数は記録しません')}
 $('mP').onclick=()=>mode(false);$('mL').onclick=()=>mode(true);
-function parse(s){try{const o=JSON.parse(s);if(o&&ID.test(o.ticketId)&&ID.test(o.eventId)&&ID.test(o.ticketTypeId)&&ID.test(o.seatCategoryId))return{id:o.ticketId,e:o.eventId,c:o.seatCategoryId,t:o.ticketTypeId,exp:Number(o.exp)||0}}catch{}return null}
+function parse(s){try{const o=JSON.parse(s);if(o&&ID.test(o.ticketId)&&ID.test(o.eventId)&&ID.test(o.ticketTypeId)&&ID.test(o.seatCategoryId))return{id:o.ticketId,e:o.eventId,c:o.seatCategoryId,u:typeof o.userId==='string'&&o.userId.length>5?o.userId:'',t:o.ticketTypeId,exp:Number(o.exp)||0}}catch{}return null}
 async function scan(raw){
  if(busy)return;const q=parse(raw),k=q?q.id:raw,now=Date.now();
  if(k===last&&now-seen<1500){seen=now;return}
  last=k;seen=now;busy=true;try{await judge(q)}finally{busy=false;seen=Date.now()}}
+let G=null;
+function give(q,E,T,s){const same=G&&q.u&&G.u===q.u;if(!same)G={u:q.u,ids:new Set(),m:new Map()};
+ const isNew=!G.ids.has(q.id);if(isNew){G.ids.add(q.id);const k=q.e+' '+q.t,v=G.m.get(k)||{e:en(E),t:T.name,n:0};v.n++;G.m.set(k,v)}
+ show('ok',isNew?s:'このチケットは読み取り済み','','',(live?'':'練習 記録はしていません ')+'合計 '+G.ids.size+' 枚');
+ $('dl').hidden=true;$('gl').hidden=false;$('gl').replaceChildren(...[...G.m.values()].map(v=>{const d=el('div'),n=el('strong',v.n);n.append(el('small','枚'));d.append(el('b',v.e),el('span',v.t),n);return d}));if(isNew)beep('ok')}
 async function judge(q){
  if(!q){show('ng','読めません','','','対象外のQRコードです。Bリーグチケットの画面か確認してください');beep('ng');return}
  const E=ev.get(q.e),T=ty.get(q.t),tn=T?T.name:'未登録',ng=(s,x)=>{show('ng',s,en(E),tn,x,dl(E));beep('ng')};
@@ -109,14 +114,14 @@ async function judge(q){
  if(!E||!E.title||!T){cur=q;openReg(E&&E.title?null:q.e,T?null:q.t);show('warn','未登録',en(E),tn,'下の欄に名前を登録してください',dl(E));beep('warn');return}
  if(E.target===false)return ng('企画チケットではありません','通常の入場口で公式アプリをお使いください');
  if(E.date&&E.date!==day())return ng('別の日のチケット','選んでいる試合日は '+dl({date:day()})+' です');
- if(!live){show('ok','練習 読み取りできました',en(E),tn,'記録はしていません',dl(E));beep('ok');return}
+ if(!live||G&&q.u&&G.u===q.u&&G.ids.has(q.id)){give(q,E,T,'このお客さまに渡すもの');return}
  let old=sc.get(q.id);
  const nr={e:q.e,c:q.c,t:q.t,at:Date.now(),day:day()};
  try{if(!old&&db){old=await db.claim(q.id,nr)}
   if(old)return ng('読み取り済み',(real(new Date(old.at))===real()?'':dl({date:real(new Date(old.at))})+' ')+hm(old.at)+' に読み取っています');
   sc.set(q.id,nr)
  }catch(x){last='';return ng('記録できませんでした','通信を確認して、もう一度読んでください')}
- show('ok','読み取りました',en(E),tn,'読み取り '+hm(Date.now()),dl(E));beep('ok');draw()}
+ give(q,E,T,'このお客さまに渡すもの');draw()}
 addEventListener('conflict',e=>{const {r,old}=e.detail,E=ev.get(r.e);show('ng','別の端末で読み取り済み',en(E),ty.get(r.t)?.name,hm(r.at)+' に読んだチケットは、'+hm(old.at)+' に別の端末で読み取っています',dl(E));beep('ng')});
 function openReg(e,t){edit={e,t};$('re').hidden=!e;$('rt').hidden=!t;const E=ev.get(e)||{},T=ty.get(t)||{};$('kn').value=E.title||'';$('kt').checked=E.target!==false;$('en').value=E.name||'';$('ed').value=E.date||day();$('tn').value=T.name||'';$('rm').textContent='';$('reg').hidden=false;$('reg').scrollIntoView({block:'nearest'})}
 $('rx').onclick=()=>{$('reg').hidden=true;edit=cur=null;last=''};
@@ -152,11 +157,11 @@ try{if('BarcodeDetector'in self)det=new BarcodeDetector({formats:['qr_code']})}c
 async function read(src,w,h,max){const s=Math.min(1,max/Math.max(w,h));cv.width=w*s;cv.height=h*s;cx.drawImage(src,0,0,cv.width,cv.height);if(det)try{const r=await det.detect(cv);if(r[0])return r[0].rawValue}catch{det=null}
  if(!self.jsQR)return null;const d=cx.getImageData(0,0,cv.width,cv.height);return jsQR(d.data,d.width,d.height,{inversionAttempts:'dontInvert'})?.data||null}
 async function frame(v){const n=Math.min(v.videoWidth,v.videoHeight),k=Math.min(720,n);if(cv.width!==k||cv.height!==k){cv.width=k;cv.height=k}cx.drawImage(v,(v.videoWidth-n)/2,(v.videoHeight-n)/2,n,n,0,0,k,k);if(det)try{const r=await det.detect(cv);return r[0]?.rawValue||null}catch{det=null}if(!self.jsQR)return null;const d=cx.getImageData(0,0,k,k);return jsQR(d.data,k,k,{inversionAttempts:'dontInvert'})?.data||null}
-function stop(){stream?.getTracks().forEach(t=>t.stop());stream=null;$('v').hidden=$('fr').hidden=true;$('cm').hidden=false;$('go').textContent='カメラで読み取る'}
+function stop(){stream?.getTracks().forEach(t=>t.stop());stream=null;$('v').hidden=$('fr').hidden=true;$('cm').hidden=false;$('go').textContent='カメラで読み取る';document.body.classList.remove('on')}
 const shot=!!self.google?.script;if(shot){$('go').textContent='QRコードを撮影して読む';$('cm').textContent='下のボタンを押すとカメラが開きます。QRコードを大きく撮ってください'}
 $('go').onclick=async()=>{if(shot){try{ac=ac||new AudioContext();ac.resume()}catch{}return $('fc').click()}if(stream)return stop();try{ac=ac||new AudioContext();ac.resume()}catch{}
  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:1280}}})}catch(x){$('cm').textContent=x&&x.name==='NotFoundError'?'カメラが見つかりません':'カメラを使えません。SafariかChromeで開き、カメラを許可してください。使えないときは「カメラ以外で読む」からQRコードを撮影できます';return}
- const v=$('v');v.srcObject=stream;v.hidden=$('fr').hidden=false;$('cm').hidden=true;$('go').textContent='カメラを止める';try{await v.play()}catch{}try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}
+ const v=$('v');v.srcObject=stream;v.hidden=$('fr').hidden=false;$('cm').hidden=true;$('go').textContent='カメラを止める';document.body.classList.add('on');if(innerWidth<=640)document.querySelector('.top').scrollIntoView();try{await v.play()}catch{}try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}
  const loop=async()=>{if(!stream)return;if(!busy&&$('reg').hidden&&v.videoWidth){const r=await frame(v);if(r)await scan(r)}setTimeout(loop,30)};loop()};
 $('fl').onchange=$('fc').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const b=await createImageBitmap(f),rd=async()=>{for(const m of [1600,900,2600]){const x=await read(b,b.width,b.height,m);if(x)return x}},r=await rd();last='';r?await scan(r):show('ng','読めません','QRコードが見つかりません','','QRコード全体が写った画像を選んでください')}catch{show('ng','読めません','画像を開けません')}e.target.value=''};
 $('tx').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const s=e.target.value.trim();e.target.value='';if(s)scan(s)}};
