@@ -1,0 +1,1 @@
+# kikaku-ticket-scan
