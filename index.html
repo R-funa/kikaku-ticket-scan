@@ -31,12 +31,12 @@ label.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{widt
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}td.n,th.n{text-align:right;font-weight:700;white-space:nowrap}
 .big{font-size:44px;font-weight:700;line-height:1}summary{min-height:44px;font-weight:700;cursor:pointer;padding:10px 0}
 @media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}#res{order:-1;min-height:210px;padding:18px}.cam{aspect-ratio:4/3}}
-#gate{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--k);color:#fff;display:grid;grid-template-rows:minmax(150px,38%) 1fr}#gate>div{background:var(--y);color:var(--k);display:flex;align-items:flex-end;padding:28px max(24px,calc(50vw - 200px))}#gate h2{font-size:clamp(34px,9vw,52px);line-height:1.08;margin:0}#gate form{border:0;width:min(100%,448px);margin:0 auto;padding:28px 24px}#gate label{font-weight:700;font-size:15px;margin-bottom:18px}#gate input{display:block;margin-top:6px;background:#fff;color:var(--k);border:0;width:100%;min-height:52px;padding:8px 14px;font-size:17px}#pw{position:relative;margin:-12px 0 18px}#gate #pw input{margin:0;padding-right:64px}#ey{position:absolute;right:0;top:0;width:58px;height:52px;min-height:0;padding:0;border:0;background:transparent;color:var(--k);display:grid;place-items:center}#ey[aria-pressed=true] #sl{display:none}#gm{min-height:26px}#me2{display:flex;gap:12px;align-items:center;font-weight:700}#me2 button{background:transparent;color:var(--k);border-color:var(--k)}
+#gate{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--k);color:#fff;display:grid;grid-template-rows:minmax(150px,38%) 1fr}#gate>div{background:var(--y);color:var(--k);display:flex;align-items:flex-end;padding:28px max(24px,calc(50vw - 200px))}#gate h2{font-size:clamp(34px,9vw,52px);line-height:1.08;margin:0}#gate form{border:0;width:min(100%,448px);margin:0 auto;padding:28px 24px}#gate label{font-weight:700;font-size:15px;margin-bottom:18px}#gate input{display:block;margin-top:6px;background:#fff;color:var(--k);border:0;width:100%;min-height:52px;padding:8px 14px;font-size:17px}#dt0{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin-bottom:14px}#dt0 label{margin:0;font-weight:700;font-size:18px}#ds{font:inherit;font-weight:700;font-size:20px;min-height:56px;width:100%;padding:8px 12px;border:3px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0}#dn{grid-column:1/-1;margin:4px 0 0;font-weight:700;color:light-dark(#a85700,#ffb45c)}#me2{margin-bottom:12px}#pw{position:relative;margin:-12px 0 18px}#gate #pw input{margin:0;padding-right:64px}#ey{position:absolute;right:0;top:0;width:58px;height:52px;min-height:0;padding:0;border:0;background:transparent;color:var(--k);display:grid;place-items:center}#ey[aria-pressed=true] #sl{display:none}#gm{min-height:26px}#me2{display:flex;gap:12px;align-items:center;font-weight:700}#me2 button{background:transparent;color:var(--k);border-color:var(--k)}
 </style></head><body>
 <div id="gate"><div><h2>企画チケット<br>読み取り</h2></div><form id="gf"><label>ID<input type="text" id="gi" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label for="gp">パスワード</label><div id="pw"><input type="password" id="gp" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><button type="button" id="ey" aria-label="パスワードを表示" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/><path id="sl" d="M4 20 20 4"/></svg></button></div><button class="main" type="submit">ログイン</button><p id="gm" role="alert"></p></form></div>
 <header><h1>企画チケット読み取り</h1><div class="seg" role="group" aria-label="モード"><button id="mP" type="button">練習</button><button id="mL" type="button">本番</button></div></header>
 <p class="note" id="note">ここで読んだだけでは公式の着券になりません。<b id="qn" hidden></b> <span id="net">保存先に接続しています。</span></p>
-<main><div id="me2"><span id="mn"></span><button type="button" id="lo">ログアウト</button></div>
+<main><div id="dt0"><label for="ds">試合日</label><select id="ds"></select><p id="dn" hidden></p></div><div id="me2"><span id="mn"></span><button type="button" id="lo">ログアウト</button></div>
 <div class="top">
  <div>
   <div class="cam"><video id="v" playsinline muted hidden></video><i id="fr" hidden></i><span id="cm">下のボタンを押して、QRコードを枠に合わせてください</span></div>
@@ -52,11 +52,11 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 6px
  <div id="re"><h3>イベント</h3><label>イベント名<input type="text" id="kn" maxlength="60" placeholder="例 ファンクラブ付きチケット"></label><label>試合日<input type="date" id="ed"></label><label>対戦相手(なくても可)<input type="text" id="en" maxlength="30" placeholder="例 富山戦"></label><label class="ck"><input type="checkbox" id="kt" checked>企画チケットとして受け付ける</label></div>
  <div id="rt"><h3>券種</h3><label>券種名<input type="text" id="tn" maxlength="40" placeholder="例 大人"></label></div>
  <div class="row"><button type="submit">登録する</button><button type="button" id="rx">やめる</button></div><p id="rm" role="alert"></p></form>
-<section><h2>今日の読み取り</h2><p><span class="big" id="tot">0</span> 枚</p><table><thead><tr><th>イベント</th><th>券種</th><th class="n">枚数</th></tr></thead><tbody id="sum"></tbody></table></section>
+<section><h2>この試合日の読み取り</h2><p><span class="big" id="tot">0</span> 枚</p><table><thead><tr><th>イベント</th><th>券種</th><th class="n">枚数</th></tr></thead><tbody id="sum"></tbody></table></section>
 <section><details id="wd"><summary>PCで着券する(着券待ち <span id="wn">0</span> 枚)</summary>
 <p>「公式画面を開く」を押し、開いた画面で「着券処理を行う」を押してください。終わったら、ここで「済みにする」を押すとリストから消えます。イベントの成立処理をすると着券できなくなるので、その前に終わらせてください。</p>
 <table><thead><tr><th>時刻</th><th>チケット</th><th></th></tr></thead><tbody id="wt"></tbody></table><p id="wm" role="status"></p><p><button type="button" id="wu" hidden>直前の「済み」を戻す</button></p></details></section>
-<section><h2>直近の読み取り</h2><table><thead><tr><th>時刻</th><th>イベント</th><th>券種</th><th></th></tr></thead><tbody id="log"></tbody></table><p class="row"><button type="button" id="cp">今日の一覧をコピー</button><span id="cs" role="status"></span></p></section>
+<section><h2>直近の読み取り</h2><table><thead><tr><th>時刻</th><th>イベント</th><th>券種</th><th></th></tr></thead><tbody id="log"></tbody></table><p class="row"><button type="button" id="cp">この試合日の一覧をコピー</button><span id="cs" role="status"></span></p></section>
 <section><details><summary>登録したイベントと券種</summary><h3>イベント</h3><table class="ms"><tbody id="me"></tbody></table><h3>券種</h3><table class="ms"><tbody id="mt"></tbody></table></details></section>
 </main>
 <script>self.API='https://script.google.com/macros/s/AKfycbxay1bl8xGxAT4TKk12aTw2mDElu-OkEKNZgJTbU7rFptF0btc_X4LsAnWUJgoBxd5j/exec'</script>
@@ -64,9 +64,10 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 6px
 const g=i=>document.getElementById(i),KEY='kikaku-session';let pass='',open;const opened=new Promise(r=>open=r);
 const call=(a,p)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('timeout')),20000);const j=JSON.stringify(p||{});if(self.google?.script)google.script.run.withSuccessHandler(x=>{clearTimeout(t);ok(JSON.parse(x))}).withFailureHandler(e=>{clearTimeout(t);no(e)}).api(pass,a,j);else fetch(self.API,{method:'POST',body:JSON.stringify({pass,action:a,json:j})}).then(r=>r.json()).then(x=>{clearTimeout(t);ok(x)},e=>{clearTimeout(t);no(e)})});
 const store={get(){try{return localStorage.getItem(KEY)||''}catch{return ''}},set(v){try{localStorage.setItem(KEY,v)}catch{}},clear(){try{localStorage.removeItem(KEY)}catch{}}};
-const subs=[];let data=null,busy=0,gen=0;const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const subs=[];let data=null,busy=0,gen=0;const today=()=>{if(window.__day)return window.__day();const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const snap=c=>({docs:Object.entries(data[c]).map(([id,v])=>({id,data:()=>v}))}),fire=c=>subs.filter(x=>x[0]===c).forEach(x=>x[1](snap(c)));
 async function load(){const n=gen,d=await call('load',{day:today()});if(d.error)throw new Error(d.error);if(n!==gen||busy)return;for(const [id,v] of q)if(v.day===today()&&!d.scans[id])d.scans[id]=v;const o=data;data=d;for(const c of ['events','types','scans'])if(!o||JSON.stringify(o[c])!==JSON.stringify(d[c]))fire(c)}
+window.__reload=()=>{gen++;return load()};
 async function write(a,p){busy++;gen++;try{const x=await call(a,p);if(x.error)throw new Error(x.error);return x}finally{busy--}}
 const col=c=>({where:()=>col(c),onSnapshot:f=>{const e=[c,f];subs.push(e);setTimeout(()=>f(snap(c)));return()=>subs.splice(subs.indexOf(e),1)}});
 // 読み取りはすぐ表示し、保存は裏で順番に送る。電波が切れても端末に残り、つながったら送る
@@ -85,7 +86,8 @@ const auto=()=>{if(!store.get()||!g('gate'))return;g('gm').textContent='つな�
 }</script>
 <script src="jsQR.js"></script>
 <script>{
-const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),day=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),real=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
+let sel='';const day=()=>sel||real();window.__day=day;
 const ID=/^[A-Za-z0-9_-]{6,64}$/,ev=new Map(),ty=new Map(),sc=new Map();
 let db=null,ready=false,live=false,cur=null,edit=null,last='',seen=0,busy=false,stream=null,ac=null,subDay='',unsub=null;
 const en=E=>E?(E.title||'名前未登録')+(E.ver?' '+E.ver:''):'未登録',dl=E=>E?.date?Number(E.date.slice(5,7))+'月'+Number(E.date.slice(8))+'日'+(E.name?' '+E.name:''):'';
@@ -102,26 +104,35 @@ async function scan(raw){
 async function judge(q){
  if(!q){show('ng','読めません','','','対象外のQRコードです。Bリーグチケットの画面か確認してください');beep('ng');return}
  const E=ev.get(q.e),T=ty.get(q.t),tn=T?T.name:'未登録',ng=(s,x)=>{show('ng',s,en(E),tn,x,dl(E));beep('ng')};
- if(live&&!ready){last='';return ng('保存先に未接続','少し待ってから、もう一度読んでください')}
+ if(!ready){last='';return ng('保存先に未接続','少し待ってから、もう一度読んでください')}
  if(live&&q.exp&&q.exp*1000<Date.now())return ng('期限切れ','お客さまに画面の更新をお願いしてください');
  if(!E||!E.title||!T){cur=q;openReg(E&&E.title?null:q.e,T?null:q.t);show('warn','未登録',en(E),tn,'下の欄に名前を登録してください',dl(E));beep('warn');return}
  if(E.target===false)return ng('企画チケットではありません','通常の入場口で公式アプリをお使いください');
+ if(E.date&&E.date!==day())return ng('別の日のチケット','選んでいる試合日は '+dl({date:day()})+' です');
  if(!live){show('ok','練習 読み取りできました',en(E),tn,'記録はしていません',dl(E));beep('ok');return}
- if(E.date&&E.date!==day())return ng('別の日のチケット','試合日は '+E.date+' です');
  let old=sc.get(q.id);
  const nr={e:q.e,c:q.c,t:q.t,at:Date.now(),day:day()};
  try{if(!old&&db){old=await db.claim(q.id,nr)}
-  if(old)return ng('読み取り済み',(old.day===day()?'':old.day+' ')+hm(old.at)+' に読み取っています');
+  if(old)return ng('読み取り済み',(real(new Date(old.at))===real()?'':dl({date:real(new Date(old.at))})+' ')+hm(old.at)+' に読み取っています');
   sc.set(q.id,nr)
  }catch(x){last='';return ng('記録できませんでした','通信を確認して、もう一度読んでください')}
  show('ok','読み取りました',en(E),tn,'読み取り '+hm(Date.now()),dl(E));beep('ok');draw()}
 addEventListener('conflict',e=>{const {r,old}=e.detail,E=ev.get(r.e);show('ng','別の端末で読み取り済み',en(E),ty.get(r.t)?.name,hm(r.at)+' に読んだチケットは、'+hm(old.at)+' に別の端末で読み取っています',dl(E));beep('ng')});
-function openReg(e,t){edit={e,t};$('re').hidden=!e;$('rt').hidden=!t;const E=ev.get(e)||{},T=ty.get(t)||{};$('kn').value=E.title||'';$('kt').checked=E.target!==false;$('en').value=E.name||'';$('ed').value=E.date||'';$('tn').value=T.name||'';$('rm').textContent='';$('reg').hidden=false;$('reg').scrollIntoView({block:'nearest'})}
+function openReg(e,t){edit={e,t};$('re').hidden=!e;$('rt').hidden=!t;const E=ev.get(e)||{},T=ty.get(t)||{};$('kn').value=E.title||'';$('kt').checked=E.target!==false;$('en').value=E.name||'';$('ed').value=E.date||day();$('tn').value=T.name||'';$('rm').textContent='';$('reg').hidden=false;$('reg').scrollIntoView({block:'nearest'})}
 $('rx').onclick=()=>{$('reg').hidden=true;edit=cur=null;last=''};
 $('reg').onsubmit=async x=>{x.preventDefault();if(!edit)return;const {e,t}=edit,E={...ev.get(e),title:$('kn').value.trim(),target:$('kt').checked,name:$('en').value.trim(),date:$('ed').value},T={...ty.get(t),name:$('tn').value.trim()};
  if(e&&(!E.title||!E.date)||t&&!T.name){$('rm').textContent='空いている欄を入れてください';return}
- try{if(e){if(db)await db.doc('events/'+e).set(E);ev.set(e,E)}if(t){if(db)await db.doc('types/'+t).set(T);ty.set(t,T)}}catch{$('rm').textContent='登録できませんでした。編集できる人か、通信を確認してください';return}
+ try{if(e){if(db)await db.doc('events/'+e).set(E);ev.set(e,E);days()}if(t){if(db)await db.doc('types/'+t).set(T);ty.set(t,T)}}catch{$('rm').textContent='登録できませんでした。編集できる人か、通信を確認してください';return}
  $('reg').hidden=true;edit=null;draw();const c=cur;cur=null;if(c)await judge(c)};
+// 試合日の選択肢。はじめは今日か、次の試合日
+const DK='kikaku-date';
+function days(){const m=new Map(),t=real();for(const E of ev.values())if(E.date>=t&&E.target!==false){const s=m.get(E.date)||new Set();if(E.name)s.add(E.name);m.set(E.date,s)}
+ const l=[...m.keys()].sort();let want=sel;if(!want)try{const v=JSON.parse(localStorage.getItem(DK));if(v&&v.on===t)want=v.d}catch{}
+ if(!m.has(want))want=l[0]||'';
+ const h=JSON.stringify(l.map(d=>[d,...m.get(d)]));if($('ds').dataset.h!==h){$('ds').dataset.h=h;$('ds').replaceChildren(...(l.length?l:['']).map(d=>{const o=el('option',d?dl({date:d})+'('+'日月火水木金土'[new Date(d+'T12:00:00').getDay()]+') '+[...m.get(d)].join('・'):'登録された試合がありません');o.value=d;return o}))}
+ $('ds').value=want;pick(want)}
+function pick(d){$('dn').hidden=!d||d===real();$('dn').textContent='今日の試合ではありません';if(d===sel&&subDay===day())return;sel=d;last='';$('cs').textContent='';if(db){subScans();window.__reload?.().catch(()=>{})}draw()}
+$('ds').onchange=()=>{const d=$('ds').value;try{localStorage.setItem(DK,JSON.stringify({d,on:real()}))}catch{}pick(d);mode(live)};
 let undo=null;async function mark(id,t){const o=sc.get(id);if(!o)return false;const n={...o};if(t)n.done=t;else delete n.done;try{if(db)await db.doc('scans/'+id).set(n);sc.set(id,n);draw();return true}catch{return false}}
 $('wu').onclick=async()=>{if(undo&&await mark(undo,0)){undo=null;$('wu').hidden=true}};
 function draw(){
@@ -155,6 +166,6 @@ const boot=d=>{mode(!!d?.live);draw()};window.claude?.hot?.snapshot?.(()=>({live
  try{db=window.claude?.use?await window.claude.use('db'):null}catch{db=null}
  if(!db)return off();
  const tm=setTimeout(()=>{if(!ready)$('net').textContent='保存先の応答がありません。通信を確認してください。'},10000);
- const one=(c,m)=>{let f=true;db.collection(c).onSnapshot(s=>{m.clear();s.docs.forEach(d=>m.set(d.id,d.data()));if(f){f=false;if(++n===2){ready=true;clearTimeout(tm);$('net').textContent='ほかの端末とも枚数を共有しています。'}}draw()},()=>{$('net').textContent='登録内容を読み込めませんでした。'})};
- one('events',ev);one('types',ty);subScans();setInterval(()=>{if(day()!==subDay)subScans()},60000)})();
+ const one=(c,m)=>{let f=true;db.collection(c).onSnapshot(s=>{m.clear();s.docs.forEach(d=>m.set(d.id,d.data()));if(c==='events')days();if(f){f=false;if(++n===2){ready=true;clearTimeout(tm);$('net').textContent='ほかの端末とも枚数を共有しています。'}}draw()},()=>{$('net').textContent='登録内容を読み込めませんでした。'})};
+ one('events',ev);one('types',ty);subScans();setInterval(days,60000)})();
 }</script></body></html>
